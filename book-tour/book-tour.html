@@ -7,6 +7,12 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;800&family=Open+Sans:wght@400;600&family=Cinzel:wght@700;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <link rel="stylesheet" href="book-tour-styles.css" />
+  <style>
+    [data-fs-success] { display: none; }
+    [data-fs-error]:not(:empty) { display: block; color: #c0392b; margin-top: 0.5rem; font-size: 0.9rem; font-weight: 600; }
+    [data-fs-error]:empty { display: none; }
+    [data-fs-submit-btn]:disabled { opacity: 0.65; cursor: not-allowed; }
+  </style>
 </head>
 <body>
 
@@ -44,23 +50,25 @@
       <h2 class="form-title">Tour Booking Details</h2>
       <p class="form-subtitle">Complete the form below to reserve your spot. Our team will confirm your booking within 24 hours.</p>
 
-      <form class="booking-form" onsubmit="handleBooking(event)">
+      <form id="booking-form" class="booking-form" action="https://formspree.io/f/mzdqazzl" method="POST">
+        <!-- GUESS: same Formspree form as the Home and Contact enquiries; this subject line tells bookings apart. -->
+        <input type="hidden" name="_subject" value="New tour booking request — Raghav Tours" />
 
         <!-- Personal Info -->
         <div class="form-section-title"><i class="fa-solid fa-user"></i> Personal Information</div>
         <div class="form-row">
           <div class="form-group">
             <label for="name">Full Name *</label>
-            <input type="text" id="name" name="name" placeholder="Your full name" required />
+            <input type="text" id="name" name="name" placeholder="Your full name" required data-fs-field />
           </div>
           <div class="form-group">
             <label for="phone">Phone Number *</label>
-            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required />
+            <input type="tel" id="phone" name="phone" placeholder="+91 XXXXX XXXXX" required data-fs-field />
           </div>
         </div>
         <div class="form-group">
           <label for="email">Email Address *</label>
-          <input type="email" id="email" name="email" placeholder="you@email.com" required />
+          <input type="email" id="email" name="email" placeholder="you@email.com" required data-fs-field />
         </div>
 
         <!-- Tour Details -->
@@ -68,17 +76,17 @@
         <div class="form-row">
           <div class="form-group">
             <label for="date">Preferred Travel Date *</label>
-            <input type="date" id="date" name="date" required />
+            <input type="date" id="date" name="date" required data-fs-field />
           </div>
           <div class="form-group">
             <label for="persons">Number of Persons *</label>
-            <input type="number" id="persons" name="persons" placeholder="e.g. 4" min="1" max="50" required />
+            <input type="number" id="persons" name="persons" placeholder="e.g. 4" min="1" max="50" required data-fs-field />
           </div>
         </div>
         <div class="form-row">
           <div class="form-group">
             <label for="nights">Number of Nights</label>
-            <select id="nights" name="nights">
+            <select id="nights" name="nights" data-fs-field>
               <option value="0">Day Trip (no stay)</option>
               <option value="1">1 Night</option>
               <option value="2">2 Nights</option>
@@ -89,7 +97,7 @@
           </div>
           <div class="form-group">
             <label for="plan">Travel Package *</label>
-            <select id="plan" name="plan" required>
+            <select id="plan" name="plan" required data-fs-field>
               <option value="">Select a package...</option>
               <option value="ram-mandir">Ram Mandir Darshan — ₹1,500/person</option>
               <option value="spiritual-morning">Spiritual Morning Tour — ₹1,200/person</option>
@@ -105,14 +113,14 @@
         <div class="form-group">
           <label>Places to Visit <span class="label-hint">(select all that interest you)</span></label>
           <div class="checkbox-grid">
-            <label class="check-item"><input type="checkbox" name="places" value="ramjanmbhoomi" /> Ram Janmabhoomi</label>
-            <label class="check-item"><input type="checkbox" name="places" value="hanumangarhi" /> Hanuman Garhi</label>
-            <label class="check-item"><input type="checkbox" name="places" value="kanakbhawan" /> Kanak Bhawan</label>
-            <label class="check-item"><input type="checkbox" name="places" value="sarayuriver" /> Sarayu River Ghats</label>
-            <label class="check-item"><input type="checkbox" name="places" value="nageshwarnath" /> Nageshwarnath Temple</label>
-            <label class="check-item"><input type="checkbox" name="places" value="guptarghat" /> Guptar Ghat</label>
-            <label class="check-item"><input type="checkbox" name="places" value="sitakirasoi" /> Sita Ki Rasoi</label>
-            <label class="check-item"><input type="checkbox" name="places" value="maniparvat" /> Mani Parvat</label>
+            <label class="check-item"><input type="checkbox" name="places" value="ramjanmbhoomi" data-fs-field /> Ram Janmabhoomi</label>
+            <label class="check-item"><input type="checkbox" name="places" value="hanumangarhi" data-fs-field /> Hanuman Garhi</label>
+            <label class="check-item"><input type="checkbox" name="places" value="kanakbhawan" data-fs-field /> Kanak Bhawan</label>
+            <label class="check-item"><input type="checkbox" name="places" value="sarayuriver" data-fs-field /> Sarayu River Ghats</label>
+            <label class="check-item"><input type="checkbox" name="places" value="nageshwarnath" data-fs-field /> Nageshwarnath Temple</label>
+            <label class="check-item"><input type="checkbox" name="places" value="guptarghat" data-fs-field /> Guptar Ghat</label>
+            <label class="check-item"><input type="checkbox" name="places" value="sitakirasoi" data-fs-field /> Sita Ki Rasoi</label>
+            <label class="check-item"><input type="checkbox" name="places" value="maniparvat" data-fs-field /> Mani Parvat</label>
           </div>
         </div>
 
@@ -120,25 +128,26 @@
         <div class="form-group">
           <label>Add-ons <span class="label-hint">(optional extras)</span></label>
           <div class="checkbox-grid">
-            <label class="check-item"><input type="checkbox" name="addons" value="guide" /> <i class="fa-solid fa-person-walking-with-cane"></i> Local Guide</label>
-            <label class="check-item"><input type="checkbox" name="addons" value="darshan" /> <i class="fa-solid fa-ticket"></i> Temple Darshan Pass</label>
-            <label class="check-item"><input type="checkbox" name="addons" value="boat" /> <i class="fa-solid fa-sailboat"></i> Boat Ride on Sarayu</label>
-            <label class="check-item"><input type="checkbox" name="addons" value="pickup" /> <i class="fa-solid fa-car"></i> Hotel Pickup / Drop</label>
+            <label class="check-item"><input type="checkbox" name="addons" value="guide" data-fs-field /> <i class="fa-solid fa-person-walking-with-cane"></i> Local Guide</label>
+            <label class="check-item"><input type="checkbox" name="addons" value="darshan" data-fs-field /> <i class="fa-solid fa-ticket"></i> Temple Darshan Pass</label>
+            <label class="check-item"><input type="checkbox" name="addons" value="boat" data-fs-field /> <i class="fa-solid fa-sailboat"></i> Boat Ride on Sarayu</label>
+            <label class="check-item"><input type="checkbox" name="addons" value="pickup" data-fs-field /> <i class="fa-solid fa-car"></i> Hotel Pickup / Drop</label>
           </div>
         </div>
 
         <!-- Special Requests -->
         <div class="form-group">
           <label for="message">Special Requests or Notes</label>
-          <textarea id="message" name="message" rows="4" placeholder="Any dietary requirements, accessibility needs, or special occasions we should know about..."></textarea>
+          <textarea id="message" name="message" rows="4" placeholder="Any dietary requirements, accessibility needs, or special occasions we should know about..." data-fs-field></textarea>
         </div>
 
-        <button type="submit" class="btn primary submit-btn">
+        <button type="submit" class="btn primary submit-btn" data-fs-submit-btn>
           <i class="fa-solid fa-circle-check"></i> Confirm Booking
         </button>
-        <div id="booking-success" class="booking-success" style="display:none;">
+        <div data-fs-success class="booking-success">
           <i class="fa-solid fa-circle-check"></i> Booking submitted! We'll confirm your tour within 24 hours.
         </div>
+        <div data-fs-error></div>
       </form>
     </div>
 
@@ -168,8 +177,8 @@
       <div class="sidebar-card glimpse-card">
         <h3>A Glimpse of Ayodhya</h3>
         <div class="glimpse-grid">
-          <img src="../refer/ram mandir visit.webp" alt="Ram Mandir" />
-          <img src="../refer/hanuman garhi.webp" alt="Hanuman Garhi" />
+          <img src="../refer/ram-mandir-visit.jpeg" alt="Ram Mandir" />
+          <img src="../refer/hanuman-garhi.jpeg" alt="Hanuman Garhi" />
           <img src="../refer/sarayu river.webp" alt="Sarayu River" />
           <img src="../refer/kanak bhavan.webp" alt="Kanak Bhawan" />
         </div>
@@ -188,12 +197,14 @@
     const scrollBtn = document.getElementById('scrollTopBtn');
     window.addEventListener('scroll', () => scrollBtn.classList.toggle('show', window.scrollY > 200));
     scrollBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
-    function handleBooking(e) {
-      e.preventDefault();
-      document.getElementById('booking-success').style.display = 'flex';
-      e.target.reset();
-      setTimeout(() => { document.getElementById('booking-success').style.display = 'none'; }, 6000);
-    }
+    // Preselect the package chosen on the Packages page (?plan=...)
+    const plan = document.getElementById('plan');
+    const wanted = new URLSearchParams(location.search).get('plan');
+    if ([...plan.options].some(o => o.value === wanted)) plan.value = wanted;
+    // Formspree Ajax SDK (same method as the Home and Contact enquiry forms)
+    window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
+    formspree('initForm', { formElement: '#booking-form', formId: 'mzdqazzl' });
   </script>
+  <script src="https://unpkg.com/@formspree/ajax@1" defer></script>
 </body>
 </html>
