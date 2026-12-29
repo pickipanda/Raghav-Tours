@@ -221,6 +221,13 @@ nav a:not(.btn):hover { color: var(--saffron); }
     aspect-ratio: 4/3;
 }
 
+/* Portrait photo: show all of it instead of cropping to 4:3 */
+.hero img.main-temp {
+    max-width: 380px;
+    height: auto;
+    aspect-ratio: auto;
+}
+
 .hero-text {
     max-width: 520px;
     position: relative;
