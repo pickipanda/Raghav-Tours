@@ -26,6 +26,8 @@
     [data-fs-error]:empty { display: none; }
     [data-fs-submit-btn]:disabled { opacity: 0.65; cursor: not-allowed; }
   </style>
+  <link rel="stylesheet" href="theme.css" />
+  <script src="theme.js"></script>
 </head>
   <body>
 
@@ -34,14 +36,7 @@
         <a href="index.html"><img src="logo.png" alt="Raghav Tours Logo" class="logo" /></a>
         <span class="brand-name">RAGHAV TRAVELS</span>
       </div>
-      <div class="header-right">
-        <button class="dark-mode-toggle" id="darkModeToggle" aria-label="Toggle dark mode" title="Toggle Dark Mode">
-          <span class="dm-icon dm-icon-light">🌙</span>
-          <span class="dm-icon dm-icon-dark">☀️</span>
-          <span class="dm-label">Dark Mode</span>
-        </button>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
-      </div>
+      <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">&#9776;</button>
       <nav id="mainNav">
         <a href="about-me/about-me.html">About Us</a>
         <a href="attractions/attractions.html">Attractions</a>
@@ -66,6 +61,7 @@
         </div>
         <div class="cta-call-row">
           <a href="tel:+918851318990" class="btn call-now-btn">📞 Call Now</a>
+            <a href="https://wa.me/918851318990" target="_blank" rel="noopener" class="btn call-now-btn">💬 WhatsApp Us</a>
         </div>
       </div>
     </section>
@@ -564,19 +560,6 @@
       window.formspree = window.formspree || function () { (formspree.q = formspree.q || []).push(arguments); };
       formspree('initForm', { formElement: '#enquiry-form', formId: 'mzdqazzl' });
 
-      // ===== DARK MODE TOGGLE =====
-      const darkModeToggle = document.getElementById('darkModeToggle');
-      const body = document.body;
-
-      // Load saved preference (default: light)
-      if (localStorage.getItem('darkMode') === 'true') {
-        body.classList.add('dark-mode');
-      }
-
-      darkModeToggle.addEventListener('click', function () {
-        body.classList.toggle('dark-mode');
-        localStorage.setItem('darkMode', body.classList.contains('dark-mode'));
-      });
 
       // ===== MOBILE AUTO-SCROLL FOR GRIDS =====
       // Only runs on touch/mobile screens (≤768px)

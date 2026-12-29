@@ -1,0 +1,159 @@
+/* Dark mode for every page. Loaded after each page's own stylesheet.
+   theme.js puts class "dark" on <html> and adds the toggle button. */
+
+/* ===== TOGGLE BUTTON ===== */
+.header-right { display: flex; align-items: center; gap: 0.6rem; }
+.dark-mode-toggle {
+    display: flex; align-items: center; gap: 0.35rem;
+    background: none; border: 1.5px solid #e8ddd4; border-radius: 20px;
+    padding: 0.3rem 0.75rem; cursor: pointer;
+    font: 600 0.78rem 'Open Sans', sans-serif; letter-spacing: 0.03em;
+    color: #2d2018; white-space: nowrap; transition: all 0.25s ease;
+}
+.dark-mode-toggle:hover { border-color: #E8751A; color: #C45E0A; }
+.dm-icon { font-size: 0.95rem; line-height: 1; }
+.dm-icon-dark, .dm-label { display: none; }
+@media (min-width: 600px) { .dm-label { display: inline; } }
+/* Desktop: menu on the right, toggle after it */
+@media (min-width: 769px) {
+    header nav { margin-left: auto; }
+    header .header-right { order: 3; margin-left: 1rem; }
+}
+@media (max-width: 768px) {
+    .dark-mode-toggle { padding: 0.28rem 0.55rem; font-size: 0.7rem; }
+}
+
+/* ===== PALETTE ===== */
+html.dark {
+    color-scheme: dark;
+    --page: #141116;
+    --surface: #1f1b23;
+    --raised: #29242f;
+    --line: #3b3443;
+    --heading: #f3eadd;
+    --text: #d8cec2;
+    --soft: #b3a89d;
+
+    --off-white: var(--page);
+    --ink: var(--text);
+    --body-text: var(--text);
+    --muted: var(--soft);
+    --midnight: var(--heading); /* used as heading text colour */
+    --border: var(--line);
+    --card-bg: var(--surface);
+    --saffron-light: #33210f;
+    --gold-light: #1c1813;
+    --shadow-sm: 0 2px 10px rgba(0,0,0,0.4);
+    --shadow-md: 0 6px 28px rgba(0,0,0,0.5);
+    --shadow-lg: 0 12px 48px rgba(0,0,0,0.6);
+}
+/* --white stays white: it is also the text colour on orange and dark areas. */
+
+html.dark body { background: var(--page); color: var(--text); animation: none; }
+
+/* ===== HEADER AND MENU ===== */
+html.dark header { background: #1a161e; border-bottom-color: #E8751A; box-shadow: 0 2px 16px rgba(0,0,0,0.5); }
+html.dark .brand-name { color: var(--heading); text-shadow: none; }
+html.dark .nav-toggle { color: var(--heading); }
+html.dark nav a:not(.btn) { color: var(--text); }
+html.dark nav a:not(.btn):hover, html.dark nav a.active:not(.btn) { color: #ff9a45; }
+html.dark nav a:not(.btn)::after { background: #E8751A; }
+@media (max-width: 768px) {
+    html.dark nav { background: #1a161e; border-top-color: var(--line); }
+    html.dark nav a:not(.btn) { border-bottom-color: var(--line); }
+}
+html.dark .dark-mode-toggle { border-color: var(--line); color: var(--text); }
+html.dark .dark-mode-toggle:hover { background: var(--saffron-light); border-color: #E8751A; color: #ff9a45; }
+html.dark .dm-icon-light { display: none; }
+html.dark .dm-icon-dark { display: inline; }
+
+/* ===== BANDS THAT ARE DARK IN BOTH MODES ===== */
+html.dark .why-section { background: var(--surface); border: 1px solid var(--line); }
+html.dark .why-card { background: var(--raised); border-color: var(--line); }
+html.dark .why-header p, html.dark .why-card p { color: var(--soft); }
+html.dark .page-hero, html.dark .attract-hero { background: linear-gradient(135deg, #1c1620 0%, #2d1a10 60%, #3d2010 100%); }
+html.dark .experts { background: linear-gradient(135deg, #1c1620 0%, #2d1a10 100%); }
+html.dark #about, html.dark .cta-banner { background: linear-gradient(135deg, #8b3f10 0%, #672c09 100%); }
+
+/* ===== HOME PAGE ===== */
+html.dark .hero { background: linear-gradient(135deg, #2a1d14 0%, var(--surface) 60%); border-color: var(--line); }
+html.dark .outstation-section { background: linear-gradient(135deg, #211b2e 0%, var(--page) 100%); border-color: var(--line); }
+html.dark .testimonials { background: var(--gold-light); }
+html.dark .traveller-photo,
+html.dark .card,
+html.dark .stat,
+html.dark .contact,
+html.dark .testimonial-card { background: var(--surface); }
+html.dark .traveller-photo, html.dark .card { border-color: var(--line); }
+html.dark .stat:hover { background: var(--saffron-light); }
+html.dark .card h3, html.dark .testimonials-title { color: var(--heading); }
+html.dark .card p, html.dark .testimonial-card > p { color: var(--soft); }
+
+/* ===== ABOUT AND CONTACT ===== */
+html.dark .stats div, html.dark .info-card { background: var(--surface); }
+
+/* ===== FORMS ===== */
+html.dark .enquiry-form-container,
+html.dark .booking-form-wrap { background: var(--surface); border-color: var(--line); }
+html.dark .form-group label { color: var(--text); }
+html.dark .form-group input,
+html.dark .form-group select,
+html.dark .form-group textarea { background: var(--page); border-color: var(--line); color: var(--heading); }
+html.dark .form-group input:focus,
+html.dark .form-group select:focus,
+html.dark .form-group textarea:focus { background: var(--raised); border-color: #E8751A; }
+html.dark ::placeholder { color: #8d8379; }
+html.dark .enquiry-success, html.dark .booking-success { background: #17301c; color: #a5e0ab; }
+
+/* ===== MAP ===== */
+html.dark iframe { filter: invert(0.9) hue-rotate(180deg) brightness(0.95) contrast(0.9); }
+
+/* ===== FOOTER ===== */
+html.dark .site-footer { background: #0d0b10; border-top: 1px solid var(--line); color: var(--soft); }
+html.dark .fc-label, html.dark .footer-bottom { color: #8f8a96; }
+html.dark .footer-bottom { border-top-color: var(--line); }
+
+/* ===== BOOKING AND PACKAGES (blue in light mode, saffron in dark) ===== */
+html.dark .sidebar-card,
+html.dark .pkg-card { background: var(--surface); border-color: var(--line); }
+html.dark .form-title,
+html.dark .highlight-body h3,
+html.dark .contact-card h3,
+html.dark .glimpse-card h3,
+html.dark .section-header h2,
+html.dark .pkg-body h3,
+html.dark .pkg-price { color: var(--heading); }
+html.dark .form-subtitle,
+html.dark .label-hint,
+html.dark .highlight-body li,
+html.dark .contact-card p,
+html.dark .section-header p,
+html.dark .pkg-body p,
+html.dark .pkg-includes li,
+html.dark .pkg-price span { color: var(--soft); }
+html.dark .form-section-title,
+html.dark .highlight-body i,
+html.dark .pkg-tag,
+html.dark .check-item i { color: #ff9a45; }
+html.dark .check-item { background: var(--raised); border-color: var(--line); color: var(--text); }
+html.dark .check-item:hover { background: var(--saffron-light); border-color: #E8751A; }
+html.dark .check-item input[type="checkbox"] { accent-color: #E8751A; }
+html.dark .contact-link { background: var(--raised); color: #ff9a45; }
+html.dark .contact-link:hover { background: var(--saffron-light); }
+html.dark .booking-main .btn,
+html.dark .packages-section .btn,
+html.dark .cta-section .btn,
+html.dark .pkg-hero .btn,
+html.dark nav a.btn { border: 2px solid #E8751A; color: #ff9a45; background: transparent; box-shadow: none; }
+html.dark .booking-main .btn.primary,
+html.dark .booking-main .btn:hover,
+html.dark .packages-section .btn.primary,
+html.dark .cta-section .btn.primary,
+html.dark .pkg-hero .btn.primary,
+html.dark nav a.btn:hover { background: #E8751A; color: #fff; }
+html.dark .pkg-badge { background: #E8751A; }
+html.dark .pkg-footer { border-top-color: var(--line); }
+html.dark .cta-section { background: var(--surface); border-color: var(--line); box-shadow: var(--shadow-sm); }
+html.dark .cta-text p { color: var(--soft); }
+html.dark .cta-text h2 { color: var(--heading); }
+html.dark #scrollTopBtn { background: #E8751A; }
